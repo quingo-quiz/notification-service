@@ -1,0 +1,25 @@
+quarkus:
+  kafka:
+    devservices:
+      enabled: false
+  mailer:
+    host: "sandbox.smtp.mailtrap.io"
+    port: 2525
+    username: "bd5a0b1df0cd43"
+    password: "0902454168e190"
+    from: "noreply@quingo.arhr.tech"
+    mock: false
+
+kafka:
+  bootstrap:
+    servers: localhost:9092
+
+mp:
+  messaging:
+    incoming:
+      notifications-in:
+        connector: smallrye-kafka
+        topic: notifications-events
+        auto:
+          offset:
+            reset: earliest
