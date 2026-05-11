@@ -39,4 +39,4 @@ nb-configuration.xml
 /.quarkus/cli/plugins/
 # TLS Certificates
 .certs/
-/k8s/secrets/
+/k8s/secrets/*

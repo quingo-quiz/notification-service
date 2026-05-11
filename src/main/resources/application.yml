@@ -3,23 +3,30 @@ quarkus:
     devservices:
       enabled: false
   mailer:
-    host: "sandbox.smtp.mailtrap.io"
-    port: 2525
-    username: "bd5a0b1df0cd43"
-    password: "0902454168e190"
-    from: "noreply@quingo.arhr.tech"
+    host: ${SMTP_HOST}
+    port: ${SMTP_PORT}
+    username: ${SMTP_USERNAME}
+    password: ${SMTP_PASSWORD}
+    from: ${SMTP_FROM}
     mock: false
+
+  container-image:
+    builder: jib
+    build: true
+    group: "artem5252"
+    name: "quingo-notification-service"
+    tag: "latest"
 
 kafka:
   bootstrap:
-    servers: localhost:9092
+    servers: ${KAFKA_BOOTSTRAP_SERVERS}
 
 mp:
   messaging:
     incoming:
       notifications-in:
         connector: smallrye-kafka
-        topic: notifications-events
+        topic: ${KAFKA_TOPIC_NOTIFICATIONS}
         auto:
           offset:
             reset: earliest
