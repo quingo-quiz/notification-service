@@ -1,0 +1,22 @@
+quarkus:
+  mailer:
+    mock: true
+    host: localhost
+    port: 2525
+    username: test
+    password: test
+    from: test@example.com
+
+kafka:
+  bootstrap:
+    servers: localhost:9092
+
+mp:
+  messaging:
+    incoming:
+      notifications-in:
+        connector: smallrye-kafka
+        topic: notifications-events
+        auto:
+          offset:
+            reset: earliest
