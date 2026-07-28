@@ -27,6 +27,7 @@ mp:
       notifications-in:
         connector: smallrye-kafka
         topic: ${KAFKA_TOPIC_NOTIFICATIONS}
+        failure-strategy: ignore
         auto:
           offset:
             reset: earliest
